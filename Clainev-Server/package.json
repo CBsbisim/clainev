@@ -1,0 +1,16 @@
+{
+  "name": "clainev-server",
+  "version": "1.0.0",
+  "description": "Clainev prepaid wallet + Claude proxy (Cloudflare Worker)",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:init": "wrangler d1 execute clainev --remote --file=schema.sql",
+    "db:init-local": "wrangler d1 execute clainev --local --file=schema.sql"
+  },
+  "license": "ISC",
+  "devDependencies": {
+    "wrangler": "^4.172.1"
+  },
+  "private": true
+}

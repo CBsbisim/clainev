@@ -1,0 +1,25 @@
+# --- Server (Cloudflare Worker) ---
+node_modules/
+.wrangler/
+.dev.vars
+.env
+.env.*
+
+# --- Windows app (.NET / Visual Studio) ---
+bin/
+obj/
+.vs/
+*.user
+*.suo
+publish/
+
+# --- Local data that must never be public ---
+wallet.json
+*.pfx
+*.snk
+
+# --- OS / editor ---
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/

@@ -1,0 +1,7 @@
+# Copy to .dev.vars for local testing (never commit .dev.vars).
+# These values make `node test/e2e.mjs` pass against `npm run dev` + `node test/mock-claude.mjs`.
+ANTHROPIC_API_KEY=sk-test-local
+STRIPE_WEBHOOK_SECRET=whsec_localtest
+ANTHROPIC_URL=http://127.0.0.1:8799/v1/messages
+APP={"price":"£1","included_microusd":50000,"payment_link_id":"plink_app","link":"https://buy.stripe.com/app_test","download_url":"https://example.com/Clainev-Setup.exe"}
+PACKS=[{"id":"starter","name":"Starter","price":"£2.99","blurb":"test","credit_microusd":600000,"payment_link_id":"plink_test","link":"https://buy.stripe.com/test_abc"}]

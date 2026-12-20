@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>Clainev</AssemblyName>
+    <RootNamespace>Clainev</RootNamespace>
+    <!-- lets the project compile on non-Windows machines too; harmless on Windows -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+
+  <!-- The default Rainmeter skins ship next to the .exe and are copied into Rainmeter on first run -->
+  <ItemGroup>
+    <None Include="Skins\**\*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- Brand fonts (SIL Open Font License, see Fonts\OFL-*.txt), embedded in the app -->
+  <ItemGroup>
+    <Resource Include="Fonts\*.ttf" />
+  </ItemGroup>
+
+</Project>

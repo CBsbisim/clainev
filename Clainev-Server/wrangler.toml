@@ -1,0 +1,42 @@
+name = "clainev"
+main = "src/index.js"
+compatibility_date = "2025-06-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "clainev"
+database_id = "0c2ebd13-80e0-4ede-81a3-969e07832eb8"   # printed by: npx wrangler d1 create clainev
+
+[vars]
+# Model is chosen HERE, never by the app — users can't switch themselves to a pricier model.
+MODEL = "claude-haiku-5-5"
+MAX_TOKENS = "1024"
+
+# The £1 app purchase. Its payment link must redirect to:
+#   https://<your-worker>/welcome?session_id={CHECKOUT_SESSION_ID}
+# included_microusd = free credit that comes with the app (50,000 ≈ 50 messages).
+APP = '''
+{ "price": "£1", "included_microusd": 50000,
+  "payment_link_id": "plink_1UkpyOHRzHco9VHCTJJmT5qO", "link": "https://buy.stripe.com/test_dRm3cvgVDgSnbjo4l37bW00",
+  "download_url": "" }
+'''
+
+# Used only to show "≈ N messages left" in the app.
+AVG_MESSAGE_MICROUSD = "1000"
+
+# Credit packs. payment_link_id + link come from Stripe → Payment Links.
+# credit_microusd = how much Claude API budget the pack buys (1,000,000 = $1 ≈ 1,000 messages on Haiku).
+PACKS = '''
+[
+  { "id": "starter", "name": "CLAINEV Starter", "price": "£2.99", "blurb": "≈ 600 次对话",
+    "credit_microusd": 600000,
+    "payment_link_id": "plink_1Ukq2BHRzHco9VHC9U2L7AoI", "link": "https://buy.stripe.com/test_14A00jaxf8lRevAcRz7bW01" },
+  { "id": "plus", "name": "CLAINEV Plus", "price": "£6.99", "blurb": "≈ 1,600 次对话",
+    "credit_microusd": 1600000,
+    "payment_link_id": "plink_1Ukq5RHRzHco9VHCcqR6UTJx", "link": "https://buy.stripe.com/test_6oUbJ16gZ59F87c4l37bW02" }
+]
+'''
+
+# Secrets (NOT in this file) — set with:
+#   npx wrangler secret put ANTHROPIC_API_KEY
+#   npx wrangler secret put STRIPE_WEBHOOK_SECRET

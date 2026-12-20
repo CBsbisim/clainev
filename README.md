@@ -2,7 +2,7 @@
 
 Restyle your Windows desktop from a sentence. You describe the look you want and an AI agent rebuilds the desktop through a fixed set of safe tools (Rainmeter widgets, wallpaper, icons), with one-click undo.
 
-**Get CLAINEV:** https://clainev.clainevofficial.workers.dev/get
+**Get CLAINEV:** https://clainev.xmch.workers.dev/get
 **Author:** [Ximin Chen](https://info.xmch.workers.dev/)
 
 ## What's in this repo

@@ -12,7 +12,7 @@ public static class AppConfig
     /// Can also be overridden with the CLAINEV_SERVER environment variable.
     /// Empty = developer mode: talks to Claude directly with your own ANTHROPIC_API_KEY.
     /// </summary>
-    private const string DefaultServerUrl = "https://clainev.clainevofficial.workers.dev";
+    private const string DefaultServerUrl = "https://clainev.xmch.workers.dev";
 
     public static string ServerUrl =>
         (Environment.GetEnvironmentVariable("CLAINEV_SERVER") ?? DefaultServerUrl).TrimEnd('/');
